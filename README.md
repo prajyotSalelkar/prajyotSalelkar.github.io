@@ -52,7 +52,7 @@ Then visit `http://localhost:8000`.
 
 ## Customization
 
-All portfolio content lives in `js/data.js`. To add a new project dossier, append an entry to `DISPATCH_DATA.projects` with `id`, `code`, `title`, `subtitle`, `category`, `year`, `repoUrl`, `summary`, `highlights`, `stack`, and `diagram`.
+All portfolio content lives in `js/data.js`. To add a new project dossier, append an entry to `DISPATCH_DATA.projects` with `id`, `code`, `title`, `subtitle`, `category`, `year`, `repoUrl`, `summary`, `highlights`, `stack`, and `flow`.
 
 ## Deploying to GitHub Pages
 

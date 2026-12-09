@@ -146,9 +146,19 @@
               ${p.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
             </div>
             ${
-              p.diagram
+              Array.isArray(p.flow) && p.flow.length
                 ? `<h4 style="margin-top:14px;">Architecture Blueprint</h4>
-                   <pre class="arch-pre">${esc(p.diagram)}</pre>`
+                   <div class="arch-flow">
+                     ${p.flow
+                       .map(
+                         (step, i) => `
+                       <div class="arch-node">
+                         <div class="arch-node-title">${esc(step.node)}</div>
+                         <div class="arch-node-meta">${esc(step.meta)}</div>
+                       </div>${i < p.flow.length - 1 ? '<div class="arch-arrow" aria-hidden="true">↓</div>' : ""}`
+                       )
+                       .join("")}
+                   </div>`
                 : ""
             }
           </div>

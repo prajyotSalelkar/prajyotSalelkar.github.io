@@ -783,17 +783,46 @@ a {
   padding-bottom: 5px;
 }
 
-.arch-pre {
+.arch-flow {
   background: var(--term);
+  border: 1px solid var(--ink);
+  padding: 10px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.arch-node {
+  border: 1px solid #2b3237;
+  background: #0d1012;
+  padding: 7px 10px;
+}
+
+.arch-node-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--green);
+  word-break: break-word;
+}
+
+.arch-node-meta {
   font-family: var(--font-mono);
   font-size: 11px;
-  line-height: 1.45;
-  padding: 10px;
-  margin: 10px 0 0;
-  max-width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--ink);
+  color: #9ba4ab;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.arch-arrow {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--green);
+  opacity: 0.8;
 }
 
 /* ---------- Academics, Certs & Extra-Curricular Grid ---------- */

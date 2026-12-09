@@ -4,9 +4,8 @@
  */
 window.DISPATCH_DATA = {
   config: {
-    // Get a free public access key at https://web3forms.com/ for prajyotsalelkar08@gmail.com
-    // Paste your key below to enable direct form delivery on GitHub Pages.
-    web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+    // Public Web3Forms access key for prajyotsalelkar08@gmail.com
+    web3formsKey: "64d60029-e8b7-4ebd-a9d3-b016810fab19",
     resumePath: "assets/Prajyot_Salelkar_Resume.pdf"
   },
 
@@ -78,16 +77,12 @@ window.DISPATCH_DATA = {
         "Built the admin dashboard (user control, system switches, force-stop labs), profile page, lab lifecycle logic, and golden VM templates."
       ],
       stack: ["Google Cloud", "Cloud Run", "Compute Engine", "VPC", "Terraform", "Node.js", "Docker", "Firebase Auth", "Firestore", "noVNC"],
-      diagram:
-`[ Student Browser ] --HTTPS/WSS--> [ Firebase SPA + Cloud Run ]
-                                                |
-                                    Direct VPC Egress (10.10.0.0/24)
-                                                v
-                       +----------------------------------------+
-                       |  GCP Private VPC (Zero Public IPs)     |
-                       |  [Parrot OS :6080] <--> [Target VM]    |
-                       |     Dynamic Tag: ls-<sessionId>        |
-                       +----------------------------------------+`
+      flow: [
+        { node: "Student Browser", meta: "HTTPS / WSS · noVNC Client" },
+        { node: "Firebase Hosting + Cloud Run", meta: "REST Orchestrator & WebSocket Proxy" },
+        { node: "Direct VPC Egress (10.10.0.0/24)", meta: "Zero Public IPs · Cloud Scheduler 15m TTL" },
+        { node: "Parrot OS VM (:6080) ↔ Target VM", meta: "Isolated by Tag: ls-<sessionId>" }
+      ]
     },
     {
       id: "localserve",
@@ -104,11 +99,12 @@ window.DISPATCH_DATA = {
         "Integrated Razorpay for secure payments, Cloudinary for document and media storage, and Leaflet with OpenStreetMap for nearby provider discovery."
       ],
       stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "PostGIS", "Upstash Redis", "Razorpay", "Cloudinary", "Leaflet", "OpenStreetMap"],
-      diagram:
-`[ Next.js App Router ] ---> [ Supabase (Auth + PostgreSQL/PostGIS) ]
-        |---> [ Upstash Redis Cache ] + [ AES-256-GCM Chat ]
-        |---> [ Razorpay Checkout ]   + [ Cloudinary Media ]
-        +---> [ Leaflet + OpenStreetMap Geolocation ]`
+      flow: [
+        { node: "Next.js App Router", meta: "Frontend + Server-Side API Routes" },
+        { node: "Supabase (PostgreSQL + PostGIS)", meta: "Auth, Two-Tier KYC & Realtime DB" },
+        { node: "Upstash Redis + AES-256-GCM", meta: "Encrypted In-App Chat & Caching" },
+        { node: "Razorpay · Cloudinary · Leaflet/OSM", meta: "Payments, Media & Geolocation" }
+      ]
     },
     {
       id: "zoion",
@@ -125,12 +121,12 @@ window.DISPATCH_DATA = {
         "Created a Flask inference server (/predict, /classes) with automatic EXIF rotation handling, top-5 probability breakdown, and a configurable confidence threshold (default 55%)."
       ],
       stack: ["Python", "PyTorch", "EfficientNet-B0", "Transfer Learning", "Flask", "Pillow", "HTML"],
-      diagram:
-`[ Image Upload ] --> [ EXIF Fix + Resize ] --> [ EfficientNet-B0 ]
-                                                      |
-                        +-----------------------------+
-                        v                             v
-             Conf >= 55%: Animal + Top-5    Conf < 55%: Unidentified`
+      flow: [
+        { node: "Image Upload (POST /predict)", meta: "Flask Inference Server" },
+        { node: "EXIF Rotation Fix + Preprocessing", meta: "Pillow Resize & Tensor Normalization" },
+        { node: "EfficientNet-B0 Classifier", meta: "15 Animal Species · Transfer Learning" },
+        { node: "Confidence Gate (Default ≥ 55%)", meta: "Returns Top-5 Scores or Unidentified" }
+      ]
     },
     {
       id: "parkking",
@@ -147,11 +143,12 @@ window.DISPATCH_DATA = {
         "Implemented admin controls to flag out-of-service slots, inspect user issue reports, and audit complete parking logs using an incremental Waterfall workflow."
       ],
       stack: ["ESP32 WROOM", "IR Sensors", "Firebase Realtime DB", "Cloud Firestore", "Android", "QR Auth"],
-      diagram:
-`[ IR Sensors ] --> [ ESP32 WROOM (Wi-Fi) ] --> [ Firebase RTDB & Firestore ]
-                                                        |
-                                                        v
-                     [ Android App: Live Slots · QR Check-In · Admin Logs ]`
+      flow: [
+        { node: "IR Slot Occupancy Sensors", meta: "Hardware Detection Layer" },
+        { node: "ESP32 WROOM Microcontroller", meta: "Wi-Fi Telemetry Relay" },
+        { node: "Firebase RTDB + Cloud Firestore", meta: "Live Slot State & History Logs" },
+        { node: "Android Mobile App", meta: "Live Availability, QR Auth & Admin Flags" }
+      ]
     }
   ],
 
