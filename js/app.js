@@ -38,7 +38,7 @@
   }
 
   /* ---------- Tab Routing ---------- */
-  const VALID_TABS = new Set(["all", "front", "projects", "academics", "contact"]);
+  const VALID_TABS = new Set(["all", "overview", "projects", "academics", "contact"]);
 
   function setTab(tab, scrollTop = false) {
     if (!VALID_TABS.has(tab)) tab = "all";
@@ -410,6 +410,12 @@
     $$(".term-chip[data-cmd]").forEach((chip) => {
       chip.addEventListener("click", () => runCommand(chip.dataset.cmd));
     });
+
+    $(".terminal-wrap")?.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, input")) return;
+      if (window.getSelection && window.getSelection().toString()) return;
+      input?.focus();
+    });
   }
 
   /* ---------- Contact Form (Web3Forms) ---------- */
@@ -512,7 +518,7 @@
       const tag = (e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea") return;
 
-      const map = { "1": "all", "2": "front", "3": "projects", "4": "academics", "5": "contact" };
+      const map = { "1": "all", "2": "overview", "3": "projects", "4": "academics", "5": "contact" };
       if (map[e.key]) {
         setTab(map[e.key], true);
       } else if (e.key === "/") {

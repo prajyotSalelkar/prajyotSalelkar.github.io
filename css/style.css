@@ -247,6 +247,12 @@ a {
   background: var(--ink);
 }
 
+.btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 .btn.sm {
   padding: 4px 10px;
   font-size: 12px;
@@ -608,23 +614,40 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  border-top: 1px solid #262b2f;
+  padding: 8px 14px 10px;
+  border-top: 1px solid #1b2024;
+  cursor: text;
 }
 
 .terminal-prompt {
   color: var(--green);
   font-size: 12.5px;
   flex-shrink: 0;
+  user-select: none;
 }
 
-.terminal-input {
+.terminal-input-row .terminal-input {
   flex: 1;
+  min-width: 0;
+  width: auto;
   background: transparent;
   border: 0;
+  padding: 0;
+  margin: 0;
   color: #f3f6f7;
+  caret-color: var(--green);
   font-family: var(--font-mono);
   font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  box-shadow: none;
+}
+
+.terminal-input-row .terminal-input::placeholder {
+  color: #6a737a;
+}
+
+.terminal-input-row .terminal-input:focus-visible {
   outline: none;
 }
 
@@ -910,9 +933,9 @@ label {
   margin: 10px 0 4px;
 }
 
-input[type="text"],
-input[type="email"],
-textarea {
+#contact-form input[type="text"],
+#contact-form input[type="email"],
+#contact-form textarea {
   font: inherit;
   background: var(--bg);
   color: var(--ink);
